@@ -6,7 +6,7 @@
 /*   By: yorimek <yorimek@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 15:35:48 by yorimek           #+#    #+#             */
-/*   Updated: 2026/08/21 18:48:11 by yorimek          ###   ########.fr       */
+/*   Updated: 2026/08/26 12:58:07 by yorimek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,84 +106,36 @@ void	ft_print_int(const std::string &input)
 	}
 }
 
-void	ft_print_float(const std::string &input)
+void	ft_print_float_double(const std::string &input)
 {
 	double num = strtod(input.c_str(), NULL);
-
-	if (num == static_cast<long>(num))
-	{
-		if (num < MIN_INT|| num > MAX_INT)
-		{
-			std::cout << "char: impossible\n";
-			std::cout << "int: impossible\n";
-			std::cout << "float: " << static_cast<float>(num) << ".0f\n";
-			std::cout << "double: " << static_cast<double>(num) << ".0\n";
-		}
-		else if (num < -128 || num > 127)
-		{
-			std::cout << "char: impossible\n";
-			std::cout << "int: " << static_cast<int>(num) << std::endl;
-			std::cout << "float: " << static_cast<float>(num) << ".0f\n";
-			std::cout << "double: " << static_cast<double>(num) << ".0\n";
-		}
-		else
-		{
-			if (isprint(num))
-			{
-				std::cout << "char: '" << static_cast<char>(num) << "'" << std::endl;;
-				std::cout << "int: " << static_cast<int>(num) << std::endl;
-				std::cout << "float: " << static_cast<float>(num) << ".0f\n";
-				std::cout << "double: " << static_cast<double>(num) << ".0\n";
-			}
-			else
-			{
-				std::cout << "char: Non displayable\n";
-				std::cout << "int: " << static_cast<int>(num) << std::endl;
-				std::cout << "float: " << static_cast<float>(num) << ".0f\n";
-				std::cout << "double: " << static_cast<double>(num) << ".0\n";
-			}
-		}
-	}
-	else
-	{
-		if (num < MIN_INT|| num > MAX_INT)
-		{
-			std::cout << "char: impossible\n";
-			std::cout << "int: impossible\n";
-			std::cout << "float: " << static_cast<float>(num) << std::endl;
-			std::cout << "double: " << static_cast<double>(num)<< std::endl;
-		}
-		else if (num < -128 || num > 127)
-		{
-			std::cout << "char: impossible\n";
-			std::cout << "int: " << static_cast<int>(num) << std::endl;
-			std::cout << "float: " << static_cast<float>(num) << "f" << std::endl;
-			std::cout << "double: " << static_cast<double>(num)<< std::endl;
-		}
-		else
-		{
-			if (isprint(num))
-			{
-				std::cout << "char: '" << static_cast<char>(num) << "'" << std::endl;;
-				std::cout << "int: " << static_cast<int>(num) << std::endl;
-				std::cout << "float: " << static_cast<float>(num) << "f" << std::endl;
-				std::cout << "double: " << static_cast<double>(num)<< std::endl;
-			}
-			else
-			{
-				std::cout << "char: Non displayable\n";
-				std::cout << "int: " << static_cast<int>(num) << std::endl;
-				std::cout << "float: " << static_cast<float>(num) << "f" << std::endl;
-				std::cout << "double: " << static_cast<double>(num)<< std::endl;
-			}
-		}
-	}
-}
-
-// void	ft_print_double(const std::string &input)
-// {
+	std::stringstream	ss_f;
+	std::stringstream	ss_d;
+	std::string			str_f;
+	std::string			str_d;
+	float				f_val = static_cast<float>(num);
 	
-// }
+	if (num < -128 || num > 127)
+			std::cout << "char: impossible\n";
+	else if (!isprint(static_cast<char>(num)))
+		std::cout << "char: Non displayable\n";
+	else
+		std::cout << "char: '" << static_cast<char>(num) << "'" << std::endl;
+	if (num < MIN_INT|| num > MAX_INT)
+		std::cout << "int: impossible\n";
+	else
+		std::cout << "int: " << static_cast<int>(num) << std::endl;
+	ss_f << f_val;
+	str_f = ss_f.str();
+	if (str_f.find('.') == std::string::npos)
+		str_f += ".0";
+	ss_d << num;
+	str_d = ss_d.str();
+	if (str_d.find('.') == std::string::npos)
+		str_d += ".0";
+	std::cout << "float: " << str_f << "f\n";
+	std::cout << "double: " << str_d << std::endl;
+}
 
 void	ScalarConverter::convert(const std::string &input)
 {
@@ -202,14 +154,13 @@ void	ScalarConverter::convert(const std::string &input)
 			ft_print_int(input);;
 			break;
 		case 3:
-			ft_print_float(input);
+			ft_print_float_double(input);
 			break;
-		// case 4:
-		// 	ft_print_double(input);
-		// 	break;
+		case 4:
+			ft_print_float_double(input);
+			break;
 		default:
-			// ft_print_invalid();
-			std::cout << "Invalid for now\n";
+			std::cout << "Invalid input\n";
 	}
 	return ;
 }

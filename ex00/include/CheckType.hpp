@@ -6,7 +6,7 @@
 /*   By: yorimek <yorimek@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 16:40:39 by yorimek           #+#    #+#             */
-/*   Updated: 2026/08/21 17:59:47 by yorimek          ###   ########.fr       */
+/*   Updated: 2026/08/26 12:51:04 by yorimek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,9 @@
 
 # define MIN_INT std::numeric_limits<int>::min()
 # define MAX_INT std::numeric_limits<int>::max()
-# define MIN_FLOAT std::numeric_limits<float>::min()
+# define MIN_FLOAT -std::numeric_limits<float>::max()
 # define MAX_FLOAT std::numeric_limits<float>::max()
-# define MIN_DOUBLE std::numeric_limits<double>::min()
+# define MIN_DOUBLE -std::numeric_limits<double>::max()
 # define MAX_DOUBLE std::numeric_limits<double>::max()
 
 enum	e_type
