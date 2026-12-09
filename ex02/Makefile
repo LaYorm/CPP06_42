@@ -22,7 +22,6 @@ $(NAME) : $(OBJS)
 						@printf "$(GREEN)[EX02] Linking...$(RESET)\n"
 						@$(CFLAGS) $(OBJS) -o $(NAME)
 						@printf "$(GREEN)[EX02] $(NAME) compilation success!$(RESET)\n\n"
-						$(HEADER)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)%.cpp
 						@mkdir -p $(OBJ_DIR)

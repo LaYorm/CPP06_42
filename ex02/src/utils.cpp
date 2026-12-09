@@ -6,7 +6,7 @@
 /*   By: yorimek <yorimek@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 12:04:27 by yorimek           #+#    #+#             */
-/*   Updated: 2026/08/27 14:25:45 by yorimek          ###   ########.fr       */
+/*   Updated: 2026/12/09 15:50:11 by yorimek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,6 +48,7 @@ void	identify(Base* p)
 		std::cout << "C\n";
 		return ;
 	}
+	std::cout << "Unknown type\n";
 }
 
 void	identify(Base& p)
@@ -58,7 +59,7 @@ void	identify(Base& p)
 		std::cout << "A\n";
 		return ;
 	}
-	catch(const std::bad_cast&)
+	catch(...)
 	{
 		
 	}
@@ -68,7 +69,7 @@ void	identify(Base& p)
 		std::cout << "B\n";
 		return ;
 	}
-	catch(const std::bad_cast&)
+	catch(...)
 	{
 		
 	}
@@ -78,9 +79,10 @@ void	identify(Base& p)
 		std::cout << "C\n";
 		return ;
 	}
-	catch(const std::bad_cast&)
+	catch(...)
 	{
 		
 	}
+	std::cout << "Unknown type\n";
 	return ;
 }

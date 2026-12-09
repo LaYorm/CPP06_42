@@ -6,7 +6,7 @@
 /*   By: yorimek <yorimek@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/27 12:02:48 by yorimek           #+#    #+#             */
-/*   Updated: 2026/08/27 14:23:32 by yorimek          ###   ########.fr       */
+/*   Updated: 2026/12/09 15:46:08 by yorimek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,11 @@
 # define UTILS_HPP
 
 #include "Base.hpp"
+#include <cstdlib>
 #include "A.hpp"
 #include "B.hpp"
 #include "C.hpp"
-
-#include <cstdlib>
 #include <time.h>
-#include <typeinfo>
 
 
 Base*	generate(void);
