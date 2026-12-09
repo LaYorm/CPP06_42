@@ -6,7 +6,7 @@
 /*   By: yorimek <yorimek@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/18 16:21:41 by yorimek           #+#    #+#             */
-/*   Updated: 2026/08/26 12:57:12 by yorimek          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:25:25 by yorimek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 #include <iostream>
 #include <cctype>
 #include <string>
-#include <sstream>
+#include <iomanip>
 #include "CheckType.hpp"
 
 class ScalarConverter

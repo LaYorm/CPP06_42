@@ -6,7 +6,7 @@
 /*   By: yorimek <yorimek@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 16:26:23 by yorimek           #+#    #+#             */
-/*   Updated: 2026/08/21 18:09:23 by yorimek          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:21:37 by yorimek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,5 @@ int	main(int argc, char **argv)
 		return (1);
 	}
 	const std::string input = argv[1];
-	// int res = check_type(input);
-	// if (res == SPECIAL)
-	// 	std::cout << "It's special" << std::endl;
-	ScalarConverter	*test;
-	test->convert(input);
+	ScalarConverter::convert(input);
 }

@@ -6,7 +6,7 @@
 /*   By: yorimek <yorimek@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/08/20 16:40:39 by yorimek           #+#    #+#             */
-/*   Updated: 2026/08/26 12:51:04 by yorimek          ###   ########.fr       */
+/*   Updated: 2026/12/09 16:44:19 by yorimek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define CHECKTYPE_HPP
 
 #include <cstdlib>
+#include <string>
 #include <limits>
 
 # define MIN_INT std::numeric_limits<int>::min()

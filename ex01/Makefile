@@ -22,7 +22,6 @@ $(NAME) : $(OBJS)
 			@printf "$(GREEN)[EX01] Linking...$(RESET)\n"
 			@$(CFLAGS) $(OBJS) -o $(NAME)
 			@printf "$(GREEN)[EX01] $(NAME) compilation success!$(RESET)\n\n"
-			$(HEADER)
 
 $(OBJ_DIR)%.o : $(SRC_DIR)%.cpp
 			@mkdir -p $(OBJ_DIR)
@@ -40,4 +39,4 @@ fclean : clean
 re  : fclean all
 
 			
-.PHONY : fclean re clean
+.PHONY : all fclean re clean
